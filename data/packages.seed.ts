@@ -1,0 +1,58 @@
+const packages = [
+    {
+        id: 1,
+        name: "Basic GACHA Package",
+        price: 25,
+        dailyShare: 1,
+        description: "Start your journey with this basic package.",
+        imageUrl: "link_to_image_or_video_1",
+        createdAt: new Date(),
+    },
+    {
+        id: 2,
+        name: "Standard GACHA Package",
+        price: 100,
+        dailyShare: 5,
+        description: "Upgrade to the standard package for better rewards.",
+        imageUrl: "link_to_image_or_video_2",
+        createdAt: new Date(),
+    },
+    {
+        id: 3,
+        name: "Premium GACHA Package",
+        price: 250,
+        dailyShare: 15,
+        description: "Get premium rewards with this package.",
+        imageUrl: "link_to_image_or_video_3",
+        createdAt: new Date(),
+    },
+    {
+        id: 4,
+        name: "Elite GACHA Package",
+        price: 500,
+        dailyShare: 30,
+        description: "Experience elite rewards with this package.",
+        imageUrl: "link_to_image_or_video_4",
+        createdAt: new Date(),
+    },
+    {
+        id: 5,
+        name: "Ultimate GACHA Package",
+        price: 750,
+        dailyShare: 50,
+        description: "The ultimate package for the best rewards.",
+        imageUrl: "link_to_image_or_video_5",
+        createdAt: new Date(),
+    },
+    {
+        id: 6,
+        name: "Legendary GACHA Package",
+        price: 990,
+        dailyShare: 100,
+        description: "Become a legend with this exclusive package.",
+        imageUrl: "link_to_image_or_video_6",
+        createdAt: new Date(),
+    },
+];
+
+export default packages;

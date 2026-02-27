@@ -1,0 +1,570 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="icon" href="/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><meta name="description" content="Web site created using create-react-app"/><link rel="apple-touch-icon" href="/logo192.png"/><link rel="manifest" href="/manifest.json"/><title>NovaExchange Admin Dashboard</title><script defer="defer" src="./dashboard-build/static/js/main.217eb247.js"></script><link href="./dashboard-build/static/css/main.f855e6bc.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div></body></html>
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-tabs button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #f0f0f0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-tabs button.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .nav-tabs button:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .content {
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .stat-card .value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #667eea;
+            color: white;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .badge.success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge.info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .btn-danger {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #ff5252;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .referral-tree {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .tree-node {
+            margin-left: 20px;
+            padding: 10px;
+            border-left: 2px solid #667eea;
+            margin-bottom: 10px;
+        }
+
+        .commission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .commission-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .commission-card .level {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .commission-card .rate {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .commission-card .description {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs {
+                flex-direction: column;
+            }
+
+            .nav-tabs button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Crypto Referral Platform Dashboard</h1>
+            <div class="nav-tabs">
+                <button class="tab-btn active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+                <button class="tab-btn" onclick="switchTab('users')">👥 Foydalanuvchilar</button>
+                <button class="tab-btn" onclick="switchTab('packages')">📦 Paketlar</button>
+                <button class="tab-btn" onclick="switchTab('referral')">🤝 Referral</button>
+                <button class="tab-btn" onclick="switchTab('wallet')">💼 Wallet</button>
+            </div>
+        </header>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="content active">
+            <div class="stats-grid" id="statsGrid">
+                <div class="loading">Yuklanmoqda...</div>
+            </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="users" class="content">
+            <div class="table-container">
+                <div style="padding: 20px;">
+                    <h2 style="margin-bottom: 15px;">Barcha Foydalanuvchilar</h2>
+                    <div class="search-box">
+                        <input type="text" id="userSearch" placeholder="Qidirish (username yoki email)" onkeyup="filterUsers()">
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Foydalanuvchi</th>
+                            <th>Email</th>
+                            <th>Balans</th>
+                            <th>Sarflangan</th>
+                            <th>Referral Daromad</th>
+                            <th>Daraja</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTable">
+                        <tr>
+                            <td colspan="7" class="loading">Yuklanmoqda...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Packages Tab -->
+        <div id="packages" class="content">
+            <div style="padding: 20px;">
+                <h2 style="margin-bottom: 20px;">GACHA Paketlari (25 - 990 USDT)</h2>
+                <div class="stats-grid" id="packagesGrid">
+                    <div class="loading">Yuklanmoqda...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Referral Tab -->
+        <div id="referral" class="content">
+            <div style="padding: 20px;">
+                <h2 style="margin-bottom: 20px;">6 Darajali Referral Tizimi</h2>
+                <div class="stats-grid" id="referralStatsGrid">
+                    <div class="loading">Yuklanmoqda...</div>
+                </div>
+                <div style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 15px; color: white;">Komissiya Tuzilishi</h3>
+                    <div class="commission-grid">
+                        <div class="commission-card">
+                            <div class="level">Daraja 1</div>
+                            <div class="rate">10%</div>
+                            <div class="description">Birinchi darajali</div>
+                        </div>
+                        <div class="commission-card">
+                            <div class="level">Daraja 2</div>
+                            <div class="rate">5%</div>
+                            <div class="description">Ikkinchi darajali</div>
+                        </div>
+                        <div class="commission-card">
+                            <div class="level">Daraja 3</div>
+                            <div class="rate">3%</div>
+                            <div class="description">Uchinchi darajali</div>
+                        </div>
+                        <div class="commission-card">
+                            <div class="level">Daraja 4</div>
+                            <div class="rate">2%</div>
+                            <div class="description">To'rtinchi darajali</div>
+                        </div>
+                        <div class="commission-card">
+                            <div class="level">Daraja 5</div>
+                            <div class="rate">1%</div>
+                            <div class="description">Beshinchi darajali</div>
+                        </div>
+                        <div class="commission-card">
+                            <div class="level">Daraja 6</div>
+                            <div class="rate">0.5%</div>
+                            <div class="description">Oltinchi darajali</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wallet Tab -->
+        <div id="wallet" class="content">
+            <div style="padding: 20px;">
+                <h2 style="margin-bottom: 20px; color: white;">Wallet va Tranzaksiyalar</h2>
+                <div class="form-group" style="color: white;">
+                    <label>User ID kiriting:</label>
+                    <input type="text" id="walletUserId" placeholder="64f5c8a9b2a1d5e8f9c3a1b2">
+                    <button class="btn btn-primary" onclick="loadWalletSummary()" style="margin-top: 10px;">Yuklash</button>
+                </div>
+                <div id="walletContent" style="margin-top: 20px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+
+        function switchTab(tabName) {
+            // Hide all tabs
+            const contents = document.querySelectorAll('.content');
+            contents.forEach(c => c.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Update buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Load data based on tab
+            if (tabName === 'dashboard') loadDashboard();
+            if (tabName === 'users') loadUsers();
+            if (tabName === 'packages') loadPackages();
+            if (tabName === 'referral') loadReferralStats();
+        }
+
+        async function loadDashboard() {
+            try {
+                const response = await fetch(`${API_URL}/admin/stats`);
+                const data = await response.json();
+
+                const html = `
+                    <div class="stat-card">
+                        <h3>Jami Foydalanuvchilar</h3>
+                        <div class="value">${data.totalUsers || 0}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Jami Sarflangan</h3>
+                        <div class="value">$${(data.totalSpent || 0).toFixed(2)}</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Aktiv Foydalanuvchilar</h3>
+                        <div class="value">${data.activeUsers || 0}</div>
+                    </div>
+                `;
+                document.getElementById('statsGrid').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                document.getElementById('statsGrid').innerHTML = `<div class="error">Error loading data</div>`;
+            }
+        }
+
+        async function loadUsers() {
+            try {
+                const response = await fetch(`${API_URL}/admin/users`);
+                const data = await response.json();
+
+                let html = '';
+                if (Array.isArray(data)) {
+                    data.forEach(user => {
+                        html += `
+                            <tr>
+                                <td><strong>${user.username}</strong></td>
+                                <td>${user.email}</td>
+                                <td><span class="badge success">$${(user.balance || 0).toFixed(2)}</span></td>
+                                <td><span class="badge warning">$${(user.totalSpent || 0).toFixed(2)}</span></td>
+                                <td><span class="badge info">$${(user.referralEarnings || 0).toFixed(2)}</span></td>
+                                <td><strong>${user.level || 1}</strong></td>
+                                <td><span class="badge success">Aktiv</span></td>
+                            </tr>
+                        `;
+                    });
+                }
+                document.getElementById('usersTable').innerHTML = html || '<tr><td colspan="7">Foydalanuvchi topilmadi</td></tr>';
+            } catch (error) {
+                console.error('Error loading users:', error);
+                document.getElementById('usersTable').innerHTML = '<tr><td colspan="7" class="error">Error loading users</td></tr>';
+            }
+        }
+
+        function filterUsers() {
+            const query = document.getElementById('userSearch').value.toLowerCase();
+            const rows = document.querySelectorAll('#usersTable tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        }
+
+        async function loadPackages() {
+            try {
+                const response = await fetch(`${API_URL}/packages`);
+                const data = await response.json();
+
+                let html = '';
+                if (Array.isArray(data)) {
+                    data.forEach(pkg => {
+                        html += `
+                            <div class="stat-card">
+                                <h3>${pkg.name}</h3>
+                                <div class="value">$${pkg.price}</div>
+                                <p style="color: #666; margin-top: 10px;">📊 Daily: ${pkg.dailyReward || pkg.dailyShare || 0}</p>
+                                <p style="color: #666; font-size: 12px;">${pkg.description || ''}</p>
+                                <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee;">
+                                    <span class="badge info">Daraja ${pkg.level || 1}</span>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+                document.getElementById('packagesGrid').innerHTML = html || '<div class="error">Paket topilmadi</div>';
+            } catch (error) {
+                console.error('Error loading packages:', error);
+                document.getElementById('packagesGrid').innerHTML = '<div class="error">Error loading packages</div>';
+            }
+        }
+
+        async function loadReferralStats() {
+            try {
+                const html = `
+                    <div class="stat-card">
+                        <h3>Komissiya Daramadi</h3>
+                        <div class="value">$0.00</div>
+                        <p style="color: #666; margin-top: 10px;">Referrallardan</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Jami Referrallar</h3>
+                        <div class="value">0</div>
+                        <p style="color: #666; margin-top: 10px;">Barcha darajalar</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>1-Darajali</h3>
+                        <div class="value">0</div>
+                        <p style="color: #666; margin-top: 10px;">10% komissiya</p>
+                    </div>
+                `;
+                document.getElementById('referralStatsGrid').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading referral stats:', error);
+            }
+        }
+
+        async function loadWalletSummary() {
+            const userId = document.getElementById('walletUserId').value;
+            if (!userId) {
+                alert('User ID kiriting!');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/payments/summary/${userId}`);
+                const data = await response.json();
+
+                let html = `
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Joriy Balans</h3>
+                            <div class="value">$${(data.currentBalance || 0).toFixed(2)}</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Jami Sarflangan</h3>
+                            <div class="value">$${(data.totalSpent || 0).toFixed(2)}</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Referral Daromad</h3>
+                            <div class="value">$${(data.referralEarnings || 0).toFixed(2)}</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Tranzaksiyalar</h3>
+                            <div class="value">${data.totalTransactions || 0}</div>
+                        </div>
+                    </div>
+                `;
+
+                if (data.transactions && data.transactions.length > 0) {
+                    html += '<div class="table-container" style="margin-top: 20px;"><table><thead><tr><th>Paket</th><th>Summa</th><th>Sana</th><th>Status</th></tr></thead><tbody>';
+                    data.transactions.forEach(tx => {
+                        html += `
+                            <tr>
+                                <td>${tx.packageId?.name || 'N/A'}</td>
+                                <td>$${tx.amount}</td>
+                                <td>${new Date(tx.transactionDate).toLocaleDateString('uz-UZ')}</td>
+                                <td><span class="badge success">${tx.status}</span></td>
+                            </tr>
+                        `;
+                    });
+                    html += '</tbody></table></div>';
+                }
+
+                document.getElementById('walletContent').innerHTML = html;
+            } catch (error) {
+                console.error('Error loading wallet:', error);
+                document.getElementById('walletContent').innerHTML = '<div class="error">Error loading wallet data</div>';
+            }
+        }
+
+        // Load initial data
+        loadDashboard();
+    </script>
+</body>
+</html>

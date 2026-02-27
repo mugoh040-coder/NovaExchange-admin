@@ -1,0 +1,42 @@
+{
+  "name": "crypto-referral-platform",
+  "version": "1.0.0",
+  "description": "A referral-based platform for cryptocurrency tasks and GACHA packages.",
+  "main": "src/backend/server.ts",
+  "scripts": {
+    "start": "ts-node src/backend/server.ts",
+    "build": "tsc",
+    "migrate": "ts-node scripts/migrate.ts"
+  },
+  "dependencies": {
+    "@types/react": "^19.2.14",
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.0",
+    "cors": "^2.8.5",
+    "dotenv": "^8.2.0",
+    "express": "^4.17.1",
+    "jsonwebtoken": "^8.5.1",
+    "mongoose": "^5.10.9",
+    "react": "^19.2.4"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.2",
+    "@types/body-parser": "^1.19.6",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^4.17.8",
+    "@types/jsonwebtoken": "^8.5.0",
+    "@types/mongoose": "^5.10.2",
+    "@types/node": "^18.0.0",
+    "nodemon": "^2.0.7",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.0.0"
+  },
+  "keywords": [
+    "crypto",
+    "referral",
+    "gacha",
+    "tasks"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
